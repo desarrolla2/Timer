@@ -1,58 +1,55 @@
 # Timer
 
-This script works as simple timer control to your app
+[![CI](https://github.com/desarrolla2/Timer/actions/workflows/ci.yml/badge.svg)](https://github.com/desarrolla2/Timer/actions/workflows/ci.yml)
+[![Latest version](https://img.shields.io/packagist/v/desarrolla2/timer.svg)](https://packagist.org/packages/desarrolla2/timer)
+[![Downloads](https://img.shields.io/packagist/dt/desarrolla2/timer.svg)](https://packagist.org/packages/desarrolla2/timer)
 
-[![Build Status](https://secure.travis-ci.org/desarrolla2/Timer.png)](http://travis-ci.org/desarrolla2/Timer)
-
-[![Latest Stable Version](https://poser.pugx.org/desarrolla2/timer/v/stable.png)](https://packagist.org/packages/desarrolla2/timer) [![Total Downloads](https://poser.pugx.org/desarrolla2/timer/downloads.png)](https://packagist.org/packages/desarrolla2/timer)
+A small timer for PHP: mark points in your code and get the time and memory spent between them. No dependencies.
 
 ## Installation
 
-### With Composer
-
-It is best installed it through [packagist](http://packagist.org/packages/desarrolla2/timer) 
-by including `desarrolla2/timer` in your project composer.json require:
-
-``` json
-    "require": {
-        // ...
-        "desarrolla2/timer":  "*"
-    }
+```bash
+composer require desarrolla2/timer
 ```
-
-### Without Composer
-
-You can also download it from [Github] (https://github.com/desarrolla2/Timer),  but no autoloader is provided so 
-you'll need to register it with your own PSR-4  compatible autoloader.
 
 ## Usage
-   
-``` php   
-<?php
-require __DIR__ . '/../vendor/autoload.php';
 
+```php
+use Desarrolla2\Timer\Formatter\Human;
 use Desarrolla2\Timer\Timer;
 
-$timer = new Timer();
+$timer = new Timer(new Human());
 
-$timer->mark('Starting a mark previous to operations');
-
-foreach ($aLotOfOperations as $operation) {
-    $timer->mark('Start operation '.$operation->name);
-    
-    $operation->doSomething();
-    
-    $timer->mark('End operation '.$operation->name);
+foreach ($operations as $operation) {
+    $operation->run();
+    $timer->mark('Finished '.$operation->name);
 }
 
-$timer->mark('Ended a mark previous to operations');
-
+print_r($timer->getAll());
 ```
 
-## Formatting
+Creating the timer sets the first mark. Each mark is an array with:
 
-// ..
+| Key                       | Value                                              |
+|---------------------------|----------------------------------------------------|
+| `text`                    | the text you gave it                               |
+| `time.raw`                | the Unix time, with microseconds                   |
+| `time.from_start`         | time since the timer was created                   |
+| `time.from_previous`      | time since the previous mark (`false` on the first) |
+| `memory.raw`              | peak memory, in bytes                              |
+| `memory.total`            | peak memory, formatted                             |
+| `memory.from_start`       | peak memory gained since the timer was created     |
+| `memory.from_previous`    | peak memory gained since the previous mark (`false` on the first) |
 
-## Contact
+`mark()` returns the mark it has just made, and `getAll()` returns every mark.
 
-You can contact with me on [@desarrolla2](https://twitter.com/desarrolla2).
+## Formatters
+
+- `Raw`, the default, returns seconds and bytes as numbers.
+- `Human` returns text, such as `10ms`, `2m30s` or `3.91KB`.
+
+For another format, implement `Desarrolla2\Timer\Formatter\FormatterInterface`.
+
+## License
+
+[MIT](LICENSE)
