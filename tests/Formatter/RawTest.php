@@ -8,7 +8,7 @@
  * file that was distributed with this source code.
  */
 
-namespace Desarrolla2\Timer\Formatter\Test;
+namespace Desarrolla2\Timer\Test\Formatter;
 
 use Desarrolla2\Timer\Formatter\Raw;
 
@@ -22,7 +22,7 @@ class RawTest extends AbstractFormatterTest
      */
     protected $formatter;
 
-    public function setUp()
+    protected function setUp(): void
     {
         $this->formatter = new Raw();
     }
@@ -30,7 +30,7 @@ class RawTest extends AbstractFormatterTest
     /**
      * @return array
      */
-    public function dataProviderForTime()
+    public static function dataProviderForTime()
     {
         return [
             [1, 1],
@@ -42,7 +42,7 @@ class RawTest extends AbstractFormatterTest
     /**
      * @return array
      */
-    public function dataProviderForMemory()
+    public static function dataProviderForMemory()
     {
         return [
             [1, 1],

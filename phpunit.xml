@@ -1,26 +1,8 @@
 <?xml version="1.0" encoding="UTF-8"?>
-
-<phpunit bootstrap="./tests/bootstrap.php" colors="true">
-
+<phpunit bootstrap="vendor/autoload.php" colors="true">
     <testsuites>
-        <testsuite name="Desarrolla2 Timer test suite">
-            <directory suffix="Test.php">./tests</directory>
+        <testsuite name="Timer">
+            <directory>tests</directory>
         </testsuite>
     </testsuites>
-
-    <filter>
-        <whitelist>
-            <directory>./Test</directory>
-        </whitelist>
-        <blacklist>
-            <directory>/usr/share/pear/</directory>
-            <directory>./vendor</directory>
-        </blacklist>
-    </filter>
-
-    <logging>
-        <log type="coverage-text" target="php://stdout" showUncoveredFiles="false"/>
-<!--        <log type="coverage-html" target="build/coverage" title="Desarrolla2 Cache Client" charset="UTF-8" yui="true"
-             highlight="true" lowUpperBound="35" highLowerBound="70"/>-->
-    </logging>
 </phpunit>

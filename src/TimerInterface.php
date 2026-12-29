@@ -23,7 +23,7 @@ interface TimerInterface
     /**
      * @param FormatterInterface $formatter
      */
-    public function __construct(FormatterInterface $formatter = null);
+    public function __construct(?FormatterInterface $formatter = null);
 
     /**
      * @param string $text

@@ -8,10 +8,10 @@
  * file that was distributed with this source code.
  */
 
-namespace Desarrolla2\Timer\Formatter\Test;
+namespace Desarrolla2\Timer\Test\Formatter;
 
 
-abstract class AbstractFormatterTest extends \PHPUnit_Framework_TestCase
+abstract class AbstractFormatterTest extends \PHPUnit\Framework\TestCase
 {
     /**
      * @var \FormatterInterface
@@ -21,12 +21,12 @@ abstract class AbstractFormatterTest extends \PHPUnit_Framework_TestCase
     /**
      * @return array
      */
-    abstract public function dataProviderForTime();
+    abstract public static function dataProviderForTime();
 
     /**
      * @return array
      */
-    abstract public function dataProviderForMemory();
+    abstract public static function dataProviderForMemory();
 
     /**
      * @param int $expected

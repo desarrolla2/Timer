@@ -14,14 +14,14 @@ use Desarrolla2\Timer\Timer;
 /**
  * TimerTest
  */
-class TimerTest extends \PHPUnit_Framework_TestCase
+class TimerTest extends \PHPUnit\Framework\TestCase
 {
     /**
      * @var Timer
      */
     protected $timer;
 
-    public function setUp()
+    protected function setUp(): void
     {
         $this->timer = new Timer();
     }
@@ -42,7 +42,7 @@ class TimerTest extends \PHPUnit_Framework_TestCase
      */
     protected function assertIsMark($mark)
     {
-        $this->assertInternalType('array', $mark);
+        $this->assertIsArray($mark);
         $this->assertArrayHasKey('text', $mark);
         $this->assertArrayHasKey('time', $mark);
         $this->assertArrayHasKey('memory', $mark);

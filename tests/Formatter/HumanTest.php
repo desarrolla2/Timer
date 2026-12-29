@@ -8,7 +8,7 @@
  * file that was distributed with this source code.
  */
 
-namespace Desarrolla2\Timer\Formatter\Test;
+namespace Desarrolla2\Timer\Test\Formatter;
 
 
 use Desarrolla2\Timer\Formatter\Human;
@@ -20,7 +20,7 @@ class HumanTest extends AbstractFormatterTest
      */
     protected $formatter;
 
-    public function setUp()
+    protected function setUp(): void
     {
         $this->formatter = new Human();
     }
@@ -28,7 +28,7 @@ class HumanTest extends AbstractFormatterTest
     /**
      * @return array
      */
-    public function dataProviderForTime()
+    public static function dataProviderForTime()
     {
         return [
             ['1ms', 0.001],
@@ -41,7 +41,7 @@ class HumanTest extends AbstractFormatterTest
     /**
      * @return array
      */
-    public function dataProviderForMemory()
+    public static function dataProviderForMemory()
     {
         return [
             ['0', 0],
