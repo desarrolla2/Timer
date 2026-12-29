@@ -1,18 +1,29 @@
 {
   "name": "desarrolla2/timer",
-  "description": "Provide Timer funcionality",
-  "keywords": ["timer"],
+  "description": "A small timer for PHP: mark points in your code and get the time and memory spent between them",
+  "keywords": ["timer", "profiling", "benchmark", "memory"],
   "type": "library",
   "license": "MIT",
   "authors": [
     {
       "name": "Daniel González",
-      "homepage": "http://desarrolla2.com/"
+      "homepage": "https://desarrolla2.com/"
     }
   ],
+  "require": {
+    "php": ">=7.1"
+  },
+  "require-dev": {
+    "phpunit/phpunit": "^7.5 || ^8.5 || ^9.6"
+  },
   "autoload": {
     "psr-4": {
       "Desarrolla2\\Timer\\": "src/"
+    }
+  },
+  "autoload-dev": {
+    "psr-4": {
+      "Desarrolla2\\Timer\\Test\\": "tests/"
     }
   }
 }

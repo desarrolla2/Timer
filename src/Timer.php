@@ -44,7 +44,7 @@ class Timer implements TimerInterface
     /**
      * @param FormatterInterface $formatter
      */
-    public function __construct(FormatterInterface $formatter = null)
+    public function __construct(?FormatterInterface $formatter = null)
     {
         if (!$formatter) {
             $formatter = new Raw();
